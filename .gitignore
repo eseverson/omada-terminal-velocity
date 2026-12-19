@@ -1,0 +1,6 @@
+src/stub.o
+src/stub.elf
+src/stub.bin
+src/stub.h
+src/chainboot
+*.bin
