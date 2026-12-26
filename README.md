@@ -4,7 +4,7 @@ Install OpenWrt on a TP-Link Omada switch from its stock firmware, without openi
 
 Tested on the TP-Link TL-SG2210MP v1 (8x 1G PoE+, 2x SFP, RTL8380M). Other RTL838x Omada switches run the same firmware and should work the same way, untested; see [Other models](#other-models).
 
-OpenWrt support for the SG2210MP v1 is in review upstream: [openwrt/openwrt#27635](https://github.com/openwrt/openwrt/pull/27635). Hardware details, the MAC address layout and what is and isn't supported yet are in that PR's first commit message.
+OpenWrt supports the SG2210MP v1 since 2026-12-26 ([openwrt/openwrt#27635](https://github.com/openwrt/openwrt/pull/27635)). It is on the main branch, so in snapshot builds made after that date, but not in a release yet. Hardware details, recovery, and what does and doesn't work are on its [OpenWrt wiki page](https://openwrt.org/toh/tp-link/tl-sg2210mp_v1).
 
 ## Security findings
 
@@ -35,7 +35,7 @@ The way in is a root shell on the running stock firmware. From there, `chainboot
 - The switch on stock firmware. This was done on firmware 1.0.9 Build 20240115.
 - An Omada Software Controller, 5.9 or later. It's a free download from TP-Link, and community Docker images exist. The switch must be adopted by it.
 - A Linux PC on the same LAN, with an HTTP server for two files (`python3 -m http.server` is enough) and SSH/SCP.
-- Two OpenWrt images for `tplink_sg2210mp-v1`: `…-initramfs-kernel.bin` and `…-squashfs-sysupgrade.bin`. Until the PR is merged, build them from the `sg2210mp-v1` branch of [eseverson/openwrt](https://github.com/eseverson/openwrt/tree/sg2210mp-v1) (target realtek, subtarget rtl838x, profile TP-Link SG2210MP v1). Once merged, they will be in the snapshot builds under `targets/realtek/rtl838x/`.
+- Two OpenWrt images for `tplink_sg2210mp-v1`: `…-initramfs-kernel.bin` and `…-squashfs-sysupgrade.bin`. Download them from the [realtek/rtl838x snapshots](https://downloads.openwrt.org/snapshots/targets/realtek/rtl838x/). If they aren't listed, that snapshot was built before support was merged: wait for the next one, or build OpenWrt's main branch yourself (target realtek, subtarget rtl838x, profile TP-Link SG2210MP v1).
 - `chainboot`, built from `src/` (below).
 
 ## Building chainboot

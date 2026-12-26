@@ -67,7 +67,7 @@ The 2210P v3 table (combo 28, 0xe4c818), for contrast: sys LED port 16/0, reset 
 
 ## 6. Proposed DTS delta
 
-Historical: this is the first draft. The device tree that was submitted is in [openwrt/openwrt#27635](https://github.com/openwrt/openwrt/pull/27635).
+Historical: this is the first draft. The device tree that was merged is [`rtl8380_tplink_sg2210mp-v1.dts`](https://github.com/openwrt/openwrt/blob/main/target/linux/realtek/dts/rtl8380_tplink_sg2210mp-v1.dts) in OpenWrt ([openwrt/openwrt#27635](https://github.com/openwrt/openwrt/pull/27635)).
 
 New file `target/linux/realtek/dts/rtl8380_tplink_sg2210mp-v1.dts`. The TPS23861 nodes, the I2C bus, gpio-restart, the watchdog enable hog, the flash layout and the PHYs come unchanged from `rtl8380_tplink_sg2xxx.dtsi`. Fan and system LEDs are left out (section 4). Not compiled yet: check that dtc accepts the alias/LED deletions.
 
